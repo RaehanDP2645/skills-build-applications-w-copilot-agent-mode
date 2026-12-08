@@ -128,8 +128,7 @@ function focusFromActivityType(type: string): string {
 
 export async function suggestWorkouts(_userEmail: string) {
   const userEmail = _userEmail.trim().toLowerCase();
-  const user = await User.findOne({
-  email: _userEmail.trim().toLowerCase(),});
+const user = await User.findOne({ email: userEmail });
   if (!user) throw httpError(404, 'User not found');
 
   const recentActivities = await Activity.find({ user: user._id })
@@ -143,12 +142,14 @@ export async function suggestWorkouts(_userEmail: string) {
   ? goal.toLowerCase()
   : focusFromActivityType(recentType);
 
-    const workouts = await Workout.find().lean();
-    const matching = workouts.filter(
-      (workout) => 
-        String(workout.focus).toLowerCase() === preferredFocus.toLowerCase()
-    );
-    const selected = matching.length > 0 ? matching : workouts.slice(0, 1);
+    const matching = await Workout.find({
+  focus: { $regex: `^${preferredFocus}$`, $options: 'i' },
+}).lean();
+
+const selected =
+  matching.length > 0
+    ? matching
+    : await Workout.find().limit(1).lean();
 
     const reason = recentType
   ? `Recommended based on your recent ${recentType} activity and ${preferredFocus} focus.`

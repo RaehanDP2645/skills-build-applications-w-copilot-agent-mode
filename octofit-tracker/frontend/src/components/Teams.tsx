@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getJson } from '../api/client.js';
 
-type Team = { name: string; members?: string[] };
+type Team = { _id?: string; name: string; members?: string[] };
 
 export default function Teams() {
   const [teams, setTeams] = useState<Team[]>([]);
@@ -24,9 +24,11 @@ export default function Teams() {
       {teams.length === 0 ? (
         <p>No teams available.</p>
       ) : (
-        <ul>{teams.map((team, index) => (
-          <li key={index}>{team.name}</li>
-        ))}</ul>
+        <ul>
+  {teams.map((team) => (
+    <li key={team._id ?? team.name}>{team.name}</li>
+  ))}
+</ul>
       )}
     </section>
   );

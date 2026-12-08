@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getJson } from '../api/client.js';
 
 type Activity = {
+  _id?: string;
   type: string;
   minutes: number;
   points: number;
@@ -37,8 +38,8 @@ export default function Activities() {
 
       {!loading && !error && activities.length > 0 && (
         <ul>
-          {activities.map((activity, index) => (
-            <li key={index}>
+          {activities.map((activity) => (
+  <li key={activity._id ?? `${activity.type}-${activity.minutes}-${activity.points}`}>
               {activity.type} - {activity.minutes} minutes - {activity.points} points
             </li>
           ))}
