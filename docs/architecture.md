@@ -47,3 +47,13 @@ Record the commands you run and what each failure means.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+
+- Presentation tier decision: React components fetch API data using the shared client and show loading, empty, success, and error states.
+- Logic tier decision: Express routes delegate validation and business behavior to explicit service functions.
+- Data tier decision: Mongoose models validate records and MongoDB stores demo and application data.
+- Activity tracking approach: Validate IDs and references, reject invalid input with 4xx, compute points from minutes.
+- Team management approach: Validate names and member IDs, create teams, and synchronize team membership.
+- Leaderboard approach: Aggregate activity points per team, sort descending, and assign 1-based ranks.
+- Workout suggestions approach: Match the seeded user email, use the user goal or latest activity focus, and return matching workout records with a reason.
+
+*update: all test success
